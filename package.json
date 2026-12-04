@@ -1,0 +1,14 @@
+{
+  "name": "eventuni",
+  "version": "1.0.0",
+  "description": "Sistema de inscrições em eventos acadêmicos (EventUni)",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
