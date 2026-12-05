@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventUni — Gestão de Eventos Acadêmicos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-flex">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSITQBhwgiW-I8fqhx2g_YWdBGP31xAuM55AC7oD2xrY8InPX8UUsAyX9n7&s=10"
+        alt="Brasão institucional"
+        class="logo-topo"
+      />
+      <div>
+        <h1>EventUni — UFOPA</h1>
+        <p>Sistema de Inscrições em Eventos Acadêmicos • Universidade Federal do Oeste do Pará</p>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-principal">
+      <section class="card" aria-labelledby="titulo-form-evento">
+        <h2 id="titulo-form-evento">Novo Evento Acadêmico</h2>
+        <form id="form-evento">
+          <input type="hidden" id="evento-id" />
+
+          <div class="campo">
+            <label for="titulo">Título do evento *</label>
+            <input type="text" id="titulo" minlength="3" required placeholder="Ex.: Semana da Computação" />
+          </div>
+
+          <div class="campo">
+            <label for="data">Data *</label>
+            <input type="date" id="data" required />
+          </div>
+
+          <div class="campo">
+            <label for="local">Local *</label>
+            <input type="text" id="local" required placeholder="Ex.: Auditório do Bloco A" />
+          </div>
+
+          <div class="campo">
+            <label for="vagas">Capacidade de vagas *</label>
+            <input type="number" id="vagas" min="1" step="1" required placeholder="Ex.: 50" />
+          </div>
+
+          <div class="campo">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" rows="2" placeholder="Detalhes do evento"></textarea>
+          </div>
+
+          <div class="acoes-form">
+            <button type="submit" class="btn primario" id="btn-salvar-evento">Salvar Evento</button>
+            <button type="button" class="btn secundario" id="btn-cancelar-edicao" hidden>Cancelar</button>
+          </div>
+        </form>
+        <p id="msg-evento" class="mensagem" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="titulo-form-inscricao">
+        <h2 id="titulo-form-inscricao">Inscrever Participante</h2>
+        <form id="form-inscricao">
+          <div class="campo">
+            <label for="select-evento">Evento *</label>
+            <select id="select-evento" required>
+              <option value="">Carregando eventos...</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="nome">Nome completo *</label>
+            <input type="text" id="nome" required placeholder="Nome do participante" />
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" required placeholder="participante@exemplo.com" />
+          </div>
+
+          <button type="submit" class="btn primario" id="btn-inscrever">Confirmar Inscrição</button>
+        </form>
+        <p id="msg-inscricao" class="mensagem" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <section class="card espaco-topo" aria-labelledby="titulo-eventos">
+      <div class="cabecalho-secao">
+        <h2 id="titulo-eventos">Eventos Cadastrados</h2>
+      </div>
+      <div id="lista-eventos" class="lista-cards"></div>
+    </section>
+
+    <section class="card espaco-topo" aria-labelledby="titulo-inscricoes">
+      <div class="cabecalho-secao">
+        <h2 id="titulo-inscricoes">Inscritos no Evento</h2>
+        <select id="filtro-evento" aria-label="Selecionar evento para ver inscritos">
+          <option value="">Selecione um evento</option>
+        </select>
+      </div>
+      <p id="msg-lista-inscricoes" class="mensagem" aria-live="polite"></p>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Participante</th>
+              <th>E-mail</th>
+              <th>Data da Inscrição</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="lista-inscricoes"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+    <footer class="rodape">
+    <div class="container">
+      <p>EventUni — Universidade Federal do Oeste do Pará (UFOPA)</p>
+    </div>
+  </footer>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
